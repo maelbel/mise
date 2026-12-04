@@ -66,6 +66,24 @@ What changed on purpose:
 - **Links** are only the brass underlined ones (AppLink); the others are
   buttons.
 
+## Done: profile tabs and the save bar (#5)
+
+The profile has two tabs, **Nutrition** and **Compte**; the open one is in the
+URL (`/profile?tab=compte`). While Nutrition has unsaved changes, its tab says
+"non enregistré" and a dark bar offers Annuler (back to the saved values) and
+Enregistrer: under the form on desktop, fixed above the tab bar on phones.
+"Enregistrer le profil" is disabled when there is nothing to save. Edits stay
+when switching tabs. Admins see a note in Compte that they manage accounts
+without access to the others' meals or profiles.
+
+What differs from the boards, on purpose:
+
+- **No Magasins tab** until the Carrefour link (#3) is settled.
+- **The page title stays "Profil"**; the board shows the user's name (see #8).
+
+Checked with screenshots at 1440 px and 390 px (headless Brave, test
+database, throwaway account). Typecheck and all 132 tests pass.
+
 ## To check yourself
 
 - [ ] Look at it on your phone. The screenshots can't show touch, scrolling
@@ -83,7 +101,6 @@ What the Mise canvas boards show that the app doesn't have yet:
   Starts by checking that Carrefour's official access exists and can be used.
 - **Filling the Carrefour cart from Courses** ([#4](https://github.com/maelbel/mise/issues/4)),
   after #3.
-- **Profile tabs and a save bar for unsaved changes** ([#5](https://github.com/maelbel/mise/issues/5)).
 - **Chef's tip on the phone's week screen** ([#6](https://github.com/maelbel/mise/issues/6)).
 - **Password rules as a live checklist** ([#7](https://github.com/maelbel/mise/issues/7)).
 - **Small wording and layout differences** ([#8](https://github.com/maelbel/mise/issues/8)).
