@@ -14,17 +14,22 @@ const { days, weekTotals } = useWeekSummary()
 const { error } = await useAsyncData(
   'week-page',
   async () => {
-    await Promise.all([planStore.load(week.value), recipesStore.load(), chefStore.load(week.value), profileStore.load()])
+    await Promise.all([planStore.load(week.value), recipesStore.load(), profileStore.load()])
     return true
   },
   { watch: [week] },
 )
 
+// Chef can take a few seconds (with Claude): the page shows without waiting for it,
+// and asks Chef once it is on screen (not while hydrating, so both renders match).
+onMounted(() => chefStore.refresh(week.value))
+watch(week, (w) => chefStore.refresh(w))
+
 // Chef's suggestions depend on the plan: refresh them after every change.
 watch(
   () => planStore.plan?.slots,
-  async (slots, previous) => {
-    if (previous && slots && planStore.plan) await chefStore.load(planStore.plan.weekStart).catch(() => {})
+  (slots, previous) => {
+    if (previous && slots && planStore.plan) chefStore.refresh(planStore.plan.weekStart)
   },
 )
 

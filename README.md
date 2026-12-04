@@ -65,7 +65,7 @@ daily nutrition targets that a built-in assistant helps you reach.
 - Suggests swaps from your own recipes: more protein, a lighter weekend, more variety, what you can cook with your pantry.
 - Aims at your targets and respects your diet, foods to avoid and weekday time limit.
 - Shows the impact before you apply anything; one click to apply, one to undo.
-- Rule-based today, behind a `ChefAdvisor` interface ready for an LLM-backed advisor.
+- Built-in rules by default; with an Anthropic API key, Claude writes the week suggestions (see [Chef on Claude](#chef-on-claude)).
 
 **A household, not a single user**
 - Accounts created by the family admin; no public sign-up.
@@ -108,7 +108,7 @@ app/          Vue front end: pages, layouts, components, Pinia stores, composabl
 server/
   api/        Thin HTTP handlers: validate input, call a service, return the result
   services/   Business logic, always scoped to the logged-in user
-    chef/     ChefAdvisor interface and the rule-based advisor
+    chef/     ChefAdvisor interface, the rule-based advisor and the Claude advisor
   db/         Drizzle schema, migrations and starter data
   middleware/ Session check on every /api route
   utils/      Config, database connection, validation, hashing, rate limiting
@@ -138,6 +138,23 @@ cp .env.example .env   # then fill it in
 
 Every variable is documented in [`.env.example`](.env.example). `.env` is never committed
 and never copied into an image.
+
+### Chef on Claude
+
+Chef runs on built-in rules. To let Claude write its week suggestions (more protein, a
+lighter weekend, more variety), set `ANTHROPIC_API_KEY` in `.env` and restart the app.
+`CHEF_MODEL` picks the model (default `claude-opus-5-5`).
+
+- **What is sent:** the week's plan, your recipes (name, nutrition, cooking time, tags) and
+  your daily targets. No name, e-mail, birth date or weight; recipes with foods you avoid
+  are left out, and the foods themselves are never sent.
+- **What is checked:** every swap Claude proposes must be one of your recipes, allowed by
+  your diet, foods to avoid and weekday time limit; the totals are always Mise's own. A
+  suggestion that fails is replaced by the rules' one.
+- **When Claude can't answer** (no key, an error, a decline, over 30 s), Chef answers from
+  its rules. Answers are kept in memory, so Claude is only asked again when the week, the
+  recipes or the targets change: about $0.05 per change with Claude Opus 5.5.
+- The tests never call the API: they blank the key.
 
 ### Run with Docker
 
@@ -247,8 +264,7 @@ Patterns used on several screens are small components in `app/components/common`
 
 ## Roadmap
 
-Planned next steps are tracked in [NEXT_STEPS.md](NEXT_STEPS.md): a dark theme, and a Chef
-advisor backed by the Claude API.
+Planned next steps are tracked in [NEXT_STEPS.md](NEXT_STEPS.md).
 
 ## License
 

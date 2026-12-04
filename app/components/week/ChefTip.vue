@@ -22,7 +22,10 @@ async function apply(): Promise<void> {
 </script>
 
 <template>
-  <section v-if="chefStore.tip" class="flex flex-col" aria-label="Suggestion de Chef">
+  <p v-if="chefStore.loading" class="flex min-h-11 items-center gap-2 py-2 text-sm text-muted" role="status">
+    <AppEyebrow as="span" class="shrink-0">Chef</AppEyebrow>Chef réfléchit…
+  </p>
+  <section v-else-if="chefStore.tip" class="flex flex-col" aria-label="Suggestion de Chef">
     <UButton
       variant="ghost"
       class="min-h-11 gap-2 rounded-none px-0 py-2 text-left text-default hover:bg-transparent"

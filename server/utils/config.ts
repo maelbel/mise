@@ -35,3 +35,25 @@ export function loadDbConfig(env: Record<string, string | undefined> = process.e
     testDatabase: e.POSTGRES_TEST_DB,
   }
 }
+
+const chefConfigSchema = z.object({
+  // An empty value counts as "not set": Chef then runs on its rules.
+  ANTHROPIC_API_KEY: z.string().trim().optional().transform((v) => v || undefined),
+  CHEF_MODEL: z.string().trim().min(1).default('claude-opus-5-5'),
+})
+
+export interface ChefConfig {
+  /** Chef uses Claude when there is a key, its built-in rules otherwise. */
+  apiKey: string | undefined
+  model: string
+}
+
+/** Reads Chef's settings. Throws a readable error when one is malformed. */
+export function loadChefConfig(env: Record<string, string | undefined> = process.env): ChefConfig {
+  const parsed = chefConfigSchema.safeParse(env)
+  if (!parsed.success) {
+    const details = parsed.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; ')
+    throw new Error(`Invalid Chef configuration (${details}). See .env.example.`)
+  }
+  return { apiKey: parsed.data.ANTHROPIC_API_KEY, model: parsed.data.CHEF_MODEL }
+}

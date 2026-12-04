@@ -26,7 +26,8 @@ async function apply(): Promise<void> {
       <AppEyebrow>Chef</AppEyebrow>
       <h2 id="chef-panel-title" class="text-xl font-medium leading-[1.3]">Des idées tirées de vos recettes</h2>
     </div>
-    <div role="group" aria-label="Suggestions" class="flex flex-wrap gap-2">
+    <ChefStatus />
+    <div v-if="chips.length" role="group" aria-label="Suggestions" class="flex flex-wrap gap-2">
       <AppToggle v-for="s in chips" :key="s.id" :pressed="selected === s.id" @click="toggle(s.id)">{{ s.label }}</AppToggle>
     </div>
     <SuggestionView

@@ -159,6 +159,29 @@ Checked with screenshots at 1440 px and 390 px and in print mode (test
 database), including what lands on the clipboard. Typecheck and all 152 tests
 pass.
 
+## Done: Chef on the Claude API (#12)
+
+With `ANTHROPIC_API_KEY` set in `.env`, Claude (Claude Opus 5.5, or
+`CHEF_MODEL`) writes Chef's three week suggestions: more protein, a lighter
+weekend, more variety. "Que cuisiner maintenant ?" stays with the rules.
+Without a key, nothing changes: Chef runs on its rules.
+
+- Claude answers in a fixed JSON format; Mise checks every swap (your
+  recipe, the planned meal, diet, foods to avoid, weekday time) and computes
+  the totals itself. A suggestion that fails a check falls back to the rules'.
+- Sent: the plan, your recipes (name, nutrition, time, tags) and your daily
+  targets. Not sent: name, e-mail, birth date, weight, foods to avoid (recipes
+  with them are left out).
+- No key, an error, a decline (after the API's own fallback model) or 30 s
+  without an answer: Chef answers from its rules.
+- Answers are kept in memory: Claude is only asked again when the week, the
+  recipes or the targets change.
+- The week and Chef pages no longer wait for Chef: "Chef réfléchit…" shows
+  until it answers, and stale suggestions disappear while it recomputes.
+
+Typecheck and all 170 tests pass; the tests use a fake Claude and blank the
+key, so they never call the paid API.
+
 ## To check yourself
 
 - [ ] Look at it on your phone. The screenshots can't show touch, scrolling
@@ -191,8 +214,5 @@ What the Mise canvas boards show that the app doesn't have yet:
 - **Hosting for the family** (you said you'd handle it): set `NUXT_APP_SECRET`,
   serve over HTTPS (or `NUXT_SESSION_COOKIE_SECURE=false` on a plain-HTTP home
   network), see the README's deployment section.
-- **Chef on the Claude API** ([#12](https://github.com/maelbel/mise/issues/12)). Chef runs on built-in rules; the `ChefAdvisor`
-  interface is ready for a Claude-based advisor (`ANTHROPIC_API_KEY` is
-  reserved in `.env.example`).
 - **Backup.** The dump taken before the accounts migration sits in a temporary
   folder; move it somewhere permanent if you want to keep it.
