@@ -20,7 +20,7 @@ const mobileItems = NAV_ITEMS.filter((i) => i.mobile)
 <template>
   <div class="flex min-h-screen flex-col">
     <!-- The rule spans the window; the contents line up with the centred page. -->
-    <header class="border-b border-default">
+    <header class="border-b border-default print:hidden">
       <div class="mx-auto flex max-w-(--ui-container) flex-wrap items-center justify-between gap-2 px-gutter py-4 md:gap-6 md:py-6">
         <ULink to="/" raw class="flex min-h-11 items-center text-default" aria-label="Mise, accueil">
           <AppWordmark />
@@ -63,7 +63,7 @@ const mobileItems = NAV_ITEMS.filter((i) => i.mobile)
       <slot />
     </main>
 
-    <nav class="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-default bg-default px-2 pb-4 md:hidden" aria-label="Principale">
+    <nav class="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-default bg-default px-2 pb-4 md:hidden print:hidden" aria-label="Principale">
       <ULink
         v-for="item in mobileItems"
         :key="item.to"
