@@ -114,7 +114,7 @@ async function submit(): Promise<void> {
 </script>
 
 <template>
-  <AppDialog :open="open" :title="editing ? 'Modifier la recette' : 'Nouvelle recette'" @close="close">
+  <AppDialog :open="open" :title="editing ? 'Modifier la recette' : 'Ajouter une recette'" @close="close">
     <form class="flex flex-col gap-6" novalidate @submit.prevent="submit">
       <UFormField label="Nom de la recette">
         <UInput v-model.trim="form.name" class="w-full" maxlength="120" placeholder="Ex. : curry de pois chiches" />
@@ -148,7 +148,7 @@ async function submit(): Promise<void> {
         </div>
       </fieldset>
       <fieldset class="m-0 flex flex-col gap-2 border-0 p-0">
-        <legend class="pb-2 text-[15px] font-medium">Ingrédients pour une portion</legend>
+        <legend class="pb-2 text-[15px] font-medium">Ingrédients par portion</legend>
         <div v-for="(line, i) in form.lines" :key="i" class="grid grid-cols-[minmax(0,1fr)_88px_auto_44px] items-center gap-2">
           <USelect
             :id="`line-ing-${i}`"

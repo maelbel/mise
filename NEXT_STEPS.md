@@ -120,6 +120,25 @@ first login, rather than the board's length rule alone.
 Checked with screenshots at 390 px and 1440 px (test database), on both forms.
 Typecheck and all 142 tests pass.
 
+## Done: small wording and layout differences (#8)
+
+- **Dialog titles** when adding: "Ajouter une recette" and "Ajouter au
+  catalogue" (editing keeps "Modifier…").
+- **Recipe form:** "Ingrédients par portion".
+- **Profile header:** your initial, "Mon compte", your first name as the
+  title, then your age (with a birth date), your e-mail and "administrateur de
+  la famille" for the admin. The sentence "Mise s’en sert pour calculer…" opens
+  the Nutrition tab on desktop.
+- **Réserve on phones:** one line, "3/12 besoins couverts", beside "Masquer
+  les vides", instead of the three figures (still on desktop).
+
+On purpose, **Famille on phones** keeps each member's status, last login and
+buttons in the row rather than the board's sheet opened by a tap: the same
+information, one tap less, and the rows fit at 390 px.
+
+Checked with screenshots at 1440 px and 390 px (test database). Typecheck and
+all 145 tests pass.
+
 ## To check yourself
 
 - [ ] Look at it on your phone. The screenshots can't show touch, scrolling
@@ -137,7 +156,6 @@ What the Mise canvas boards show that the app doesn't have yet:
   Starts by checking that Carrefour's official access exists and can be used.
 - **Filling the Carrefour cart from Courses** ([#4](https://github.com/maelbel/mise/issues/4)),
   after #3.
-- **Small wording and layout differences** ([#8](https://github.com/maelbel/mise/issues/8)).
 
 ## Afterwards (not started, each needs its own approval)
 

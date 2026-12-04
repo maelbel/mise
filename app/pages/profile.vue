@@ -147,7 +147,7 @@ const calcOpen = ref(false)
 
 <template>
   <div class="flex flex-col gap-6 md:gap-10">
-    <PageHeader eyebrow="Mon compte" title="Profil" lead="Mise s’en sert pour calculer vos calories et vos protéines du jour. Vous seul le voyez." />
+    <ProfileHeader :birth-date="savedProfile.birthDate" />
 
     <UAlert v-if="loadError" color="error" role="alert" title="Impossible de charger votre profil. Rechargez la page." />
 
@@ -171,6 +171,7 @@ const calcOpen = ref(false)
         <!-- Phones: targets card and calculation first, then the form, then saving. -->
         <div class="flex flex-wrap items-start gap-16 max-md:flex-col max-md:items-stretch max-md:gap-6" :class="{ 'max-md:pb-20': unsaved }">
           <div class="flex min-w-0 flex-[999_1_560px] flex-col gap-10 max-md:mt-4 max-md:w-full">
+            <p class="text-[22px] italic leading-[1.4] text-muted max-md:hidden">Mise s’en sert pour calculer vos calories et vos protéines du jour.</p>
             <section :class="SECTION" aria-labelledby="pf-body">
               <AppEyebrow class="-mb-2">Corps</AppEyebrow>
               <h2 id="pf-body" class="text-xl font-medium leading-[1.3]">Pour estimer vos besoins</h2>
