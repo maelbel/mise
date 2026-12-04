@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { PASSWORD_MIN_LENGTH, passwordProblem } from '#shared/utils/password'
+import { passwordProblem } from '#shared/utils/password'
 
 /** The profile's Compte tab: login e-mail, password change, family and logout. */
 const { user, isAdmin, logout, refresh } = useAccount()
@@ -36,12 +36,13 @@ async function changePassword(): Promise<void> {
       <UFormField label="Mot de passe actuel">
         <UInput v-model="pw.current" class="w-full" type="password" autocomplete="current-password" />
       </UFormField>
-      <UFormField :label="`Nouveau mot de passe (${PASSWORD_MIN_LENGTH} caractères ou plus)`">
+      <UFormField label="Nouveau mot de passe">
         <UInput v-model="pw.next" class="w-full" type="password" autocomplete="new-password" />
       </UFormField>
       <UFormField label="Confirmez-le">
         <UInput v-model="pw.again" class="w-full" type="password" autocomplete="new-password" />
       </UFormField>
+      <PasswordRules :password="pw.next" :confirm="pw.again" />
       <UAlert v-if="pw.error" color="error" role="alert" :title="pw.error" />
       <div class="flex flex-wrap gap-2">
         <UButton type="submit" variant="solid" label="Enregistrer" :disabled="pw.busy" />

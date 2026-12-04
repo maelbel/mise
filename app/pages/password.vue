@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { PASSWORD_MIN_LENGTH, passwordProblem } from '#shared/utils/password'
+import { passwordProblem } from '#shared/utils/password'
 
 definePageMeta({ layout: 'auth' })
 useHead({ title: 'Votre mot de passe · Mise' })
@@ -13,11 +13,8 @@ const error = ref('')
 const busy = ref(false)
 const done = ref(false)
 
-const longEnough = computed(() => password.value.length >= PASSWORD_MIN_LENGTH)
-const matches = computed(() => password.value.length > 0 && password.value === confirm.value)
-
 async function submit(): Promise<void> {
-  error.value = passwordProblem(password.value) ?? (matches.value ? '' : 'Les deux mots de passe ne correspondent pas.')
+  error.value = passwordProblem(password.value) ?? (password.value === confirm.value ? '' : 'Les deux mots de passe ne correspondent pas.')
   if (error.value) return
   busy.value = true
   try {
@@ -60,14 +57,7 @@ async function submit(): Promise<void> {
       </div>
     </UFormField>
 
-    <ul class="m-0 flex list-none flex-col gap-2 p-0 text-sm text-muted" aria-label="Règles du mot de passe">
-      <li class="flex items-center gap-2" :class="{ 'text-default': longEnough }">
-        <UIcon :name="longEnough ? 'i-mise-check' : 'i-mise-minus'" class="size-4" />Au moins {{ PASSWORD_MIN_LENGTH }} caractères
-      </li>
-      <li class="flex items-center gap-2" :class="{ 'text-default': matches }">
-        <UIcon :name="matches ? 'i-mise-check' : 'i-mise-minus'" class="size-4" />Les deux mots de passe correspondent
-      </li>
-    </ul>
+    <PasswordRules :password="password" :confirm="confirm" />
 
     <UAlert v-if="error" color="error" role="alert" :title="error" />
 

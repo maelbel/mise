@@ -57,6 +57,12 @@ describe('without a session', () => {
     expect(page.headers.get('location')).toContain('/login')
   })
 
+  it('serves the app’s icons', async () => {
+    const icons = await call('/api/_nuxt_icon/mise.json?icons=check')
+    expect(icons.status).toBe(200)
+    expect((icons.data as { icons: Record<string, unknown> }).icons.check).toBeTruthy()
+  })
+
   it('serves the login page', async () => {
     const page = await call('/login')
     expect(page.status).toBe(200)
@@ -127,6 +133,8 @@ describe('family admin', () => {
 
     const temp = await login('carol@example.test', temporaryPassword)
     expect((await call('/api/recipes', { cookie: temp })).status).toBe(403)
+    // The first-login page still gets its icons.
+    expect((await call('/api/_nuxt_icon/mise.json?icons=check', { cookie: temp })).status).toBe(200)
     expect((await call('/api/auth/password', { method: 'POST', cookie: temp, body: { newPassword: 'short' } })).status).toBe(400)
     const changed = await call('/api/auth/password', { method: 'POST', cookie: temp, body: { newPassword: 'carol-own-password' } })
     expect(changed.status).toBe(200)
