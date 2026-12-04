@@ -7,7 +7,7 @@ import { findUserById } from '../services/userService'
  */
 export default defineEventHandler(async (event) => {
   const path = getRequestURL(event).pathname
-  if (!path.startsWith('/api/') || path.startsWith('/api/_auth/') || PUBLIC_API_PATHS.has(path)) return
+  if (!path.startsWith('/api/') || isPublicApiPath(path)) return
 
   const session = await getUserSession(event)
   if (!session.user) throw createError({ statusCode: 401, statusMessage: 'Connectez-vous' })

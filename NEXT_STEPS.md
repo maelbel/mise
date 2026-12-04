@@ -101,6 +101,25 @@ Checked with screenshots at 390 px and 1440 px (test database), including
 applying from the tip and from the desktop panel. Typecheck and all 137
 tests pass.
 
+## Done: password rules as a live checklist (#7)
+
+The password change in Profil › Compte now shows the same rules as the first
+login, ticked off while typing: "Au moins 12 caractères" and "Les deux mots
+de passe correspondent" (one `PasswordRules` component for both). Screen
+readers hear each rule's state ("respectée" / "pas encore respectée").
+
+Also fixed: on the first login, the rules' ticks never appeared. Icons not
+drawn by the server come from Nuxt Icon's `/api/_nuxt_icon/` route, which the
+auth middleware refused to accounts with a temporary password (and to anyone
+logged out). That route now stays open, like `/api/_auth/`; it only serves the
+app's own icons.
+
+On purpose, the profile form shows both rules under "Confirmez-le", like the
+first login, rather than the board's length rule alone.
+
+Checked with screenshots at 390 px and 1440 px (test database), on both forms.
+Typecheck and all 142 tests pass.
+
 ## To check yourself
 
 - [ ] Look at it on your phone. The screenshots can't show touch, scrolling
@@ -118,7 +137,6 @@ What the Mise canvas boards show that the app doesn't have yet:
   Starts by checking that Carrefour's official access exists and can be used.
 - **Filling the Carrefour cart from Courses** ([#4](https://github.com/maelbel/mise/issues/4)),
   after #3.
-- **Password rules as a live checklist** ([#7](https://github.com/maelbel/mise/issues/7)).
 - **Small wording and layout differences** ([#8](https://github.com/maelbel/mise/issues/8)).
 
 ## Afterwards (not started, each needs its own approval)
