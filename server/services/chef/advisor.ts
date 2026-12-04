@@ -20,9 +20,9 @@ export interface ChefContext {
 }
 
 /**
- * Source of Chef's suggestions. Today only the rule-based advisor exists; a
- * Claude-based advisor can implement the same interface later without any
- * change to the API or the screens.
+ * Source of Chef's suggestions: the built-in rules (ruleAdvisor), or Claude
+ * when ANTHROPIC_API_KEY is set (claudeAdvisor, which falls back on the rules).
+ * The API and the screens don't depend on which one answers.
  */
 export interface ChefAdvisor {
   suggestions(ctx: ChefContext): Promise<Suggestion[]>

@@ -15,11 +15,16 @@ const { days, weekTotals } = useWeekSummary()
 const { error } = await useAsyncData(
   'chef-page',
   async () => {
-    await Promise.all([planStore.load(week.value), recipesStore.load(), chefStore.load(week.value), profileStore.load()])
+    await Promise.all([planStore.load(week.value), recipesStore.load(), profileStore.load()])
     return true
   },
   { watch: [week] },
 )
+
+// Chef can take a few seconds (with Claude): the page shows without waiting for it,
+// and asks Chef once it is on screen (not while hydrating, so both renders match).
+onMounted(() => chefStore.refresh(week.value))
+watch(week, (w) => chefStore.refresh(w))
 
 const selectedId = ref<SuggestionId | null>('protein')
 const busy = ref(false)
@@ -78,7 +83,7 @@ async function apply(): Promise<void> {
   try {
     await planStore.applyChanges(s.changes, `Chef a appliqué ${plural(s.changes.length, 'changement')} à votre semaine.`)
     selectedId.value = null
-    await chefStore.load(week.value)
+    chefStore.refresh(week.value)
   } catch {
     actionError.value = 'Impossible de modifier votre semaine. Réessayez.'
   } finally {
@@ -90,7 +95,7 @@ async function undo(): Promise<void> {
   busy.value = true
   try {
     await planStore.undo()
-    await chefStore.load(week.value)
+    chefStore.refresh(week.value)
   } finally {
     busy.value = false
   }
@@ -122,6 +127,7 @@ watch(week, () => {
       <div class="flex flex-wrap items-start gap-10">
         <section class="flex min-w-0 flex-[1_1_340px] flex-col gap-4" aria-labelledby="chef-ask">
           <h2 id="chef-ask" class="text-xl font-medium leading-[1.3]">Demander à Chef</h2>
+          <ChefStatus />
           <UButton
             v-for="s in chefStore.suggestions"
             :key="s.id"
