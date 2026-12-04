@@ -288,18 +288,18 @@ const calcOpen = ref(false)
               v-if="unsaved"
               role="region"
               aria-label="Enregistrement du profil"
-              class="flex flex-wrap items-center justify-between gap-2 rounded-sm bg-inverted p-4 text-inverted max-md:fixed max-md:inset-x-2 max-md:bottom-20 max-md:z-10 max-md:py-2 max-md:pr-2"
+              class="flex flex-wrap items-center justify-between gap-2 rounded-sm bg-panel p-4 text-limestone-50 max-md:fixed max-md:inset-x-2 max-md:bottom-20 max-md:z-10 max-md:py-2 max-md:pr-2"
             >
               <span class="text-[15px]">Modifications non enregistrées</span>
               <div class="flex gap-2">
-                <UButton label="Annuler" class="bg-transparent text-inverted ring-limestone-500 hover:bg-transparent" @click="discard" />
-                <UButton label="Enregistrer" class="bg-default font-medium text-default ring-default hover:bg-muted" :disabled="saving" @click="save" />
+                <UButton label="Annuler" class="bg-transparent text-limestone-50 ring-limestone-500 hover:bg-transparent" @click="discard" />
+                <UButton label="Enregistrer" class="bg-limestone-50 font-medium text-limestone-950 ring-limestone-50 hover:bg-limestone-200" :disabled="saving" @click="save" />
               </div>
             </div>
           </div>
 
           <aside class="flex min-w-0 flex-[1_1_360px] flex-col gap-6 max-md:contents">
-            <section class="flex flex-col gap-4 rounded-sm bg-inverted p-6 text-limestone-200 max-md:order-[-3]" aria-label="Vos objectifs du jour">
+            <section class="flex flex-col gap-4 rounded-sm bg-panel p-6 text-limestone-200 max-md:order-[-3]" aria-label="Vos objectifs du jour">
               <AppEyebrow light>{{ form.manual ? 'Vos objectifs' : 'Objectifs calculés' }}</AppEyebrow>
               <template v-if="preview.targets">
                 <p class="font-mono text-[40px] leading-none max-md:text-[32px]">
@@ -380,7 +380,10 @@ const calcOpen = ref(false)
       </template>
 
       <template #compte>
-        <ProfileAccount class="max-w-[680px]" />
+        <div class="flex max-w-[680px] flex-col gap-10">
+          <ProfileAccount />
+          <ProfileAppearance />
+        </div>
       </template>
     </UTabs>
   </div>

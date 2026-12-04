@@ -15,9 +15,9 @@ export default defineNuxtConfig({
       { name: 'JetBrains Mono', provider: 'google', weights: [400] },
     ],
   },
+  // Light or dark: the device's setting by default, or the choice in Profil › Compte.
+  colorMode: { preference: 'system', fallback: 'light' },
   ui: {
-    // Light only for now: the dark theme is a later step.
-    colorMode: false,
     theme: {
       // Ink buttons and fields by default, as in the design system.
       defaultVariants: { color: 'neutral' },

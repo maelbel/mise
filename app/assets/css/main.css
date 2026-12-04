@@ -108,6 +108,49 @@
 
   --ui-radius: 4px;
   --ui-container: 1440px;
+
+  /* The ink panels (day totals, targets, login): ink here, the dark surface in the dark theme. */
+  --panel: var(--ui-color-neutral-950);
+}
+
+/*
+ * Dark theme, from the design system's dark values. Screens only: printing
+ * keeps the light theme, so a list prints dark on white.
+ * Contrast is checked in test/unit/theme.test.ts.
+ */
+@media screen {
+  .dark {
+    /* Native controls (date picker, scrollbars) follow the theme. */
+    color-scheme: dark;
+
+    --ui-primary: #c9a66b; /* accent */
+    --ui-error: #d8877a; /* until the design system has an error colour (#10) */
+
+    --ui-text-dimmed: #8a857c;
+    --ui-text-muted: #a8a398; /* text-2 */
+    --ui-text-toned: #a8a398;
+    --ui-text: #e9e4da;
+    --ui-text-highlighted: #e9e4da;
+    --ui-text-inverted: #0e0f11; /* on-primary */
+
+    --ui-bg: #0e0f11;
+    --ui-bg-muted: #16181b; /* surface */
+    --ui-bg-elevated: #16181b;
+    --ui-bg-accented: #16181b;
+    --ui-bg-inverted: #e9e4da; /* fill-primary */
+
+    --ui-border: #2a2d33; /* line */
+    --ui-border-muted: #2a2d33;
+    --ui-border-accented: #6b6f77; /* line-strong */
+    --ui-border-inverted: #e9e4da;
+
+    --panel: #16181b;
+  }
+}
+
+/* `bg-panel`: the ink panels' background. */
+@theme inline {
+  --color-panel: var(--panel);
 }
 
 /* Page defaults; components and pages style themselves with Tailwind classes. */

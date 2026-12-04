@@ -159,6 +159,29 @@ Checked with screenshots at 1440 px and 390 px and in print mode (test
 database), including what lands on the clipboard. Typecheck and all 152 tests
 pass.
 
+## Done: dark theme (#9)
+
+The app follows the device's light or dark setting. Profil › Compte ›
+Apparence lets you pick Système, Clair or Sombre instead; the choice is kept
+by that browser.
+
+The dark values are the design system's: page `#0E0F11`, surface `#16181B`,
+text `#E9E4DA`, secondary text `#A8A398`, rules `#2A2D33`, control borders
+`#6B6F77`, accent `#C9A66B`. The main buttons, the selected day and the
+initial turn light with dark text, as the design system's main button does.
+The ink panels (day totals, targets, phone Courses summary, login, profile
+save bar) stay dark in both themes: they use a "panel" colour, ink in light
+and the dark surface in dark. Native controls (date picker, scrollbars) follow
+the theme. Printing always uses the light theme.
+
+On purpose, errors in dark use a lighter red (`#D8877A`) until #10 settles
+the error colour.
+
+Checked with screenshots of every page at 1440 px and 390 px in dark (test
+database), light still as before, and printing from dark. Contrast of every
+text and background pair is checked in `test/unit/theme.test.ts`. Typecheck
+and all 168 tests pass.
+
 ## To check yourself
 
 - [ ] Look at it on your phone. The screenshots can't show touch, scrolling
@@ -179,11 +202,8 @@ What the Mise canvas boards show that the app doesn't have yet:
 
 ## Afterwards (not started, each needs its own approval)
 
-- **Dark theme** ([#9](https://github.com/maelbel/mise/issues/9)). The design system defines dark values for every colour token;
-  the app only uses the light ones. With Nuxt UI this is mostly a `.dark`
-  block of `--ui-*` colours in `main.css` and turning `ui.colorMode` back on
-  in `nuxt.config.ts`.
-- **Error colour** ([#10](https://github.com/maelbel/mise/issues/10)). The design system has none; the app uses a deep red
+- **Error colour** ([#10](https://github.com/maelbel/mise/issues/10)). Needs a value for each theme: the dark
+  theme uses `#D8877A` for now. The design system has none; the app uses a deep red
   (`--c-danger: #8a2b1d`) for errors only. Add it to the design system or pick
   another.
 - **Chef's thresholds** ([#11](https://github.com/maelbel/mise/issues/11)). Decide whether a weekday dinner like the burger should
