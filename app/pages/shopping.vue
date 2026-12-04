@@ -68,7 +68,7 @@ async function reset(): Promise<void> {
     <template v-else-if="shoppingStore.list">
       <section class="flex flex-col gap-2 print:hidden" aria-label="Avancement">
         <AppStatRow :stats="stats" class="max-md:hidden" />
-        <div class="flex items-end justify-between gap-4 rounded-sm bg-inverted p-4 text-limestone-200 md:hidden">
+        <div class="flex items-end justify-between gap-4 rounded-sm bg-panel p-4 text-limestone-200 md:hidden">
           <div class="flex flex-col gap-2">
             <span class="text-sm text-limestone-500">Reste à acheter</span>
             <span class="font-mono text-2xl leading-none">{{ formatPrice(shoppingStore.remainingCents) }}</span>
@@ -81,7 +81,7 @@ async function reset(): Promise<void> {
         <UProgress
           :model-value="progress"
           aria-label="Articles cochés"
-          :ui="{ base: 'h-0.5 rounded-none bg-limestone-300', indicator: 'rounded-none bg-brass-400' }"
+          :ui="{ base: 'h-0.5 rounded-none bg-(--ui-border)', indicator: 'rounded-none bg-brass-400' }"
         />
       </section>
 

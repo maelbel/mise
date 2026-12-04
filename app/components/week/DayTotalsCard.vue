@@ -24,7 +24,7 @@ const macros = computed(() => [
 </script>
 
 <template>
-  <section class="flex flex-col gap-4 rounded-sm bg-inverted p-4 text-limestone-200 md:p-6" :aria-label="`Total du ${day.date}`">
+  <section class="flex flex-col gap-4 rounded-sm bg-panel p-4 text-limestone-200 md:p-6" :aria-label="`Total du ${day.date}`">
     <AppEyebrow light>{{ day.date }}</AppEyebrow>
     <div class="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
       <span class="font-mono text-2xl leading-none md:text-[32px]">
