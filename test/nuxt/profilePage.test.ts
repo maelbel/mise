@@ -3,8 +3,9 @@ import { mountSuspended, registerEndpoint } from '@nuxt/test-utils/runtime'
 import type { VueWrapper } from '@vue/test-utils'
 import { readBody } from 'h3'
 import type { Profile, ProfileResponse } from '#shared/types/domain'
-import { emptyProfile } from '#shared/utils/targets'
+import { ageOn, emptyProfile, todayIso } from '#shared/utils/targets'
 import ProfilePage from '~/pages/profile.vue'
+import ProfileHeader from '~/components/profile/ProfileHeader.vue'
 
 const response: ProfileResponse = {
   profile: { ...emptyProfile(), heightCm: 178, weightKg: 74 },
@@ -65,5 +66,18 @@ describe('profile page', () => {
     await vi.waitFor(() => expect(wrapper.find('[aria-label="Enregistrement du profil"]').exists()).toBe(false))
     expect(saved?.weightKg).toBe(80)
     expect(wrapper.text()).toContain('Profil enregistré')
+  })
+})
+
+describe('profile header', () => {
+  it('shows the first name, then age, e-mail and role', async () => {
+    const wrapper = await mountSuspended(ProfileHeader, { props: { birthDate: '1992-03-14' } })
+    expect(wrapper.find('h1').text()).toBe('Admin')
+    expect(wrapper.text()).toContain(`${ageOn('1992-03-14', todayIso())} ans · admin@example.test · administrateur de la famille`)
+  })
+
+  it('leaves the age out without a birth date', async () => {
+    const wrapper = await mountSuspended(ProfileHeader, { props: { birthDate: null } })
+    expect(wrapper.findAll('p').at(-1)!.text()).toBe('admin@example.test · administrateur de la famille')
   })
 })

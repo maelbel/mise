@@ -38,13 +38,18 @@ function status(i: Ingredient): { text: string, short: boolean } {
   return m > 0 ? { text: `Manque ${formatQuantity(m, i.unit)}`, short: true } : { text: 'Couvre la semaine', short: false }
 }
 
+/** Ingredients the week needs, and how many of them storage fully covers. */
+const coverage = computed(() => {
+  const needed = ingredientsStore.ingredients.filter((i) => needs.value.get(i.id))
+  return { covered: needed.filter((i) => missing(i) === 0).length, needed: needed.length }
+})
+
 const stats = computed<Stat[]>(() => {
   const all = ingredientsStore.ingredients
-  const needed = all.filter((i) => needs.value.get(i.id))
   return [
     { label: 'Ingrédients en réserve', value: all.filter((i) => i.stock > 0).length, unit: `sur ${all.length}` },
     { label: 'Valeur estimée', value: formatPrice(all.reduce((sum, i) => sum + costCents(i, i.stock), 0)) },
-    { label: 'Besoins de la semaine couverts', value: needed.filter((i) => missing(i) === 0).length, unit: `sur ${needed.length}` },
+    { label: 'Besoins de la semaine couverts', value: coverage.value.covered, unit: `sur ${coverage.value.needed}` },
   ]
 })
 
@@ -75,14 +80,21 @@ async function save(ingredient: Ingredient, quantity: number): Promise<void> {
 <template>
   <div class="flex flex-col gap-6 md:gap-10">
     <PageHeader eyebrow="En réserve" title="Réserve" lead="Ce que vous avez déjà. La liste de courses en tient compte.">
-      <AppToggle :pressed="hideEmpty" @click="hideEmpty = !hideEmpty">Masquer les vides</AppToggle>
+      <AppToggle class="max-md:hidden" :pressed="hideEmpty" @click="hideEmpty = !hideEmpty">Masquer les vides</AppToggle>
       <UButton to="/ingredients" label="Ingrédients" trailing-icon="i-mise-chevron-right" />
     </PageHeader>
 
     <UAlert v-if="error" color="error" role="alert" title="Impossible de charger votre réserve. Vérifiez que la base de données tourne." />
 
     <template v-else>
-      <AppStatRow :stats="stats" />
+      <AppStatRow class="max-md:hidden" :stats="stats" />
+      <!-- Phones: only the week's coverage, beside the filter. -->
+      <div class="flex items-center justify-between gap-4 md:hidden">
+        <p class="text-sm text-muted">
+          <span class="font-mono text-default">{{ coverage.covered }}/{{ coverage.needed }}</span> besoins couverts
+        </p>
+        <AppToggle :pressed="hideEmpty" @click="hideEmpty = !hideEmpty">Masquer les vides</AppToggle>
+      </div>
 
       <UAlert v-if="saveError" color="error" role="alert" :title="saveError" />
       <p v-if="!groups.length" class="text-sm text-muted">Rien ici pour l’instant.</p>

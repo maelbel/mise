@@ -57,7 +57,7 @@ async function submit(): Promise<void> {
 </script>
 
 <template>
-  <AppDialog :open="open" :title="editing ? 'Modifier l’ingrédient' : 'Nouvel ingrédient'" @close="close">
+  <AppDialog :open="open" :title="editing ? 'Modifier l’ingrédient' : 'Ajouter au catalogue'" @close="close">
     <form class="flex flex-col gap-6" novalidate @submit.prevent="submit">
       <UFormField label="Nom">
         <UInput v-model="form.name" class="w-full" maxlength="80" placeholder="Ex. : pois chiches" />
