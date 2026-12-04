@@ -1,6 +1,8 @@
 import type { Ingredient, Recipe, ShoppingGroup, ShoppingItem, ShoppingList, WeekPlan } from '../types/domain'
 import { SHELVES } from './constants'
-import { costCents } from './units'
+import { shelfLabel } from './labels'
+import { costCents, formatQuantity } from './units'
+import { formatWeekLabel } from './week'
 
 /** Total quantity of each ingredient the week plan needs, by ingredient id. */
 export function weekNeeds(plan: WeekPlan, recipes: ReadonlyMap<number, Recipe>): Map<number, number> {
@@ -56,4 +58,17 @@ export function buildShoppingList(
     .map(([shelf, items]) => ({ shelf, items: items.sort((a, b) => a.name.localeCompare(b.name)) }))
 
   return { weekStart: plan.weekStart, groups, totalCents }
+}
+
+/**
+ * The list as plain text, to paste into a note, a message or a store's search:
+ * the week, then each aisle with what is still to buy. Ticked items are left out.
+ */
+export function shoppingListText(list: ShoppingList): string {
+  const aisles = list.groups
+    .map((g) => ({ label: shelfLabel(g.shelf), items: g.items.filter((i) => !i.checked) }))
+    .filter((g) => g.items.length > 0)
+    .map((g) => [g.label, ...g.items.map((i) => `- ${i.name} — ${formatQuantity(i.quantity, i.unit)}`)].join('\n'))
+  const title = `Courses · ${formatWeekLabel(list.weekStart)}`
+  return [title, ...(aisles.length ? aisles : ['Rien à acheter.'])].join('\n\n')
 }

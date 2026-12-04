@@ -139,6 +139,26 @@ information, one tap less, and the rows fit at 390 px.
 Checked with screenshots at 1440 px and 390 px (test database). Typecheck and
 all 145 tests pass.
 
+## Done: exporting the shopping list (#14)
+
+Courses has an "Exporter" menu next to "Tout décocher":
+
+- **Copier la liste:** the list as text (the week, then each aisle with
+  "Banane — 7 pièces" lines), ready to paste into a note, a message or a
+  store's search box. The button says "Liste copiée" for a moment.
+- **Partager:** the same text through the device's share sheet, only where
+  the browser can share (phones, and Chromium on Windows).
+- **Imprimer:** the browser's print dialog, with a print layout: no header,
+  tab bar, figures or buttons, ticked items left out, aisles in two columns
+  with empty tick boxes.
+
+Ticked items are left out of the text and the print. The menu is disabled
+when nothing is left to buy.
+
+Checked with screenshots at 1440 px and 390 px and in print mode (test
+database), including what lands on the clipboard. Typecheck and all 152 tests
+pass.
+
 ## To check yourself
 
 - [ ] Look at it on your phone. The screenshots can't show touch, scrolling
