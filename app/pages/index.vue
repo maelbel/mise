@@ -95,11 +95,7 @@ watch(week, () => {
           <div class="flex flex-col gap-4 md:hidden">
             <DayPicker :days="days" :selected-day="selectedDay" @select="selectedDay = $event" />
             <DayTotalsCard :day="selected" :target="profileStore.targets" />
-            <ULink v-if="chefStore.tip" to="/chef" raw class="flex min-h-11 items-center gap-2 py-2 text-default">
-              <AppEyebrow as="span" class="shrink-0">Chef</AppEyebrow>
-              <span class="grow text-sm leading-[1.4]">{{ chefStore.tip.label }} : {{ plural(chefStore.tip.changes.length, 'changement') }} proposés</span>
-              <UIcon name="i-mise-chevron-right" class="size-4 shrink-0" />
-            </ULink>
+            <ChefTip />
             <DayMealList :day="selected" @edit="edit" />
           </div>
         </div>

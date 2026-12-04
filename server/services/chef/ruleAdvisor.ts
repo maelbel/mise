@@ -83,12 +83,18 @@ function names(ids: Iterable<number>, recipes: ReadonlyMap<number, Recipe>): str
   return `${list.slice(0, -1).join(', ')} et ${list.at(-1)}`
 }
 
+/**
+ * `summary` is Chef's finding in one sentence (the tip on the phone's week
+ * screen); `detail`, when given, follows it in the full text.
+ */
 function build(
   id: SuggestionId,
   ctx: ChefContext,
   changes: SlotChange[],
-  text: string,
+  summary: string,
+  detail = '',
 ): Suggestion {
+  const text = detail ? `${summary} ${detail}` : summary
   let deltaProtein = 0
   let deltaKcal = 0
   for (const c of changes) {
@@ -99,7 +105,7 @@ function build(
     deltaProtein += (to.protein - from.protein) * portions
     deltaKcal += (to.kcal - from.kcal) * portions
   }
-  return { id, ...LABELS[id], text, changes, deltaProtein, deltaKcal }
+  return { id, ...LABELS[id], summary, text, changes, deltaProtein, deltaKcal }
 }
 
 /** Weekday dinners under the protein target → the highest-protein recipe that isn't heavy or already eaten that day. */
@@ -120,10 +126,9 @@ export function proteinSuggestion(ctx: ChefContext): Suggestion {
     changes.push({ day: s.day, slot: s.slot, fromRecipeId: current.id, toRecipeId: best.id })
   }
   const goal = ctx.targets ? `votre objectif de ${ctx.targets.protein} g de protéines par jour` : 'une semaine riche en protéines'
-  const text = changes.length
-    ? `Vos dîners de semaine sont vos repas les moins riches en protéines. Remplacer ${names(changes.map((c) => c.fromRecipeId), ctx.recipes)} par ${names(changes.map((c) => c.toRecipeId), ctx.recipes)} vous rapproche nettement de ${goal}.`
-    : `Chaque dîner de semaine apporte déjà au moins ${target} g de protéines, ou aucune de vos recettes ne fait mieux : rien à changer.`
-  return build('protein', ctx, changes, text)
+  return changes.length
+    ? build('protein', ctx, changes, 'Vos dîners de semaine sont vos repas les moins riches en protéines.', `Remplacer ${names(changes.map((c) => c.fromRecipeId), ctx.recipes)} par ${names(changes.map((c) => c.toRecipeId), ctx.recipes)} vous rapproche nettement de ${goal}.`)
+    : build('protein', ctx, changes, `Chaque dîner de semaine apporte déjà au moins ${target} g de protéines, ou aucune de vos recettes ne fait mieux : rien à changer.`)
 }
 
 /** Heavy weekend meals → the lightest recipe not already eaten that day. */
@@ -142,10 +147,9 @@ export function lighterSuggestion(ctx: ChefContext): Suggestion {
     draft.set(s.day, s.slot, lightest.id)
     changes.push({ day: s.day, slot: s.slot, fromRecipeId: current.id, toRecipeId: lightest.id })
   }
-  const text = changes.length
-    ? `Votre week-end a les repas les plus lourds de la semaine. ${names(changes.map((c) => c.toRecipeId), ctx.recipes)} à la place de ${names(changes.map((c) => c.fromRecipeId), ctx.recipes)} allège samedi et dimanche.`
-    : 'Votre week-end est déjà aussi léger que la semaine : rien à changer.'
-  return build('lighter', ctx, changes, text)
+  return changes.length
+    ? build('lighter', ctx, changes, 'Votre week-end a les repas les plus lourds de la semaine.', `${names(changes.map((c) => c.toRecipeId), ctx.recipes)} à la place de ${names(changes.map((c) => c.fromRecipeId), ctx.recipes)} allège samedi et dimanche.`)
+    : build('lighter', ctx, changes, 'Votre week-end est déjà aussi léger que la semaine : rien à changer.')
 }
 
 /** A lunch or dinner repeated on many days → every second repeat becomes the least-used other recipe. */
@@ -171,10 +175,9 @@ export function varietySuggestion(ctx: ChefContext): Suggestion {
       })
     }
   }
-  const text = changes.length
-    ? 'Vous mangez le même déjeuner ou le même dîner presque tous les jours. Ce mélange n’utilise que vos recettes : la liste de courses reste courte.'
-    : 'Votre semaine mélange déjà bien vos recettes : rien à changer.'
-  return build('variety', ctx, changes, text)
+  return changes.length
+    ? build('variety', ctx, changes, 'Vous mangez le même déjeuner ou le même dîner presque tous les jours.', 'Ce mélange n’utilise que vos recettes : la liste de courses reste courte.')
+    : build('variety', ctx, changes, 'Votre semaine mélange déjà bien vos recettes : rien à changer.')
 }
 
 function canCook(recipe: Recipe, ingredients: ReadonlyMap<number, Ingredient>): boolean {
@@ -185,10 +188,9 @@ function canCook(recipe: Recipe, ingredients: ReadonlyMap<number, Ingredient>): 
 /** Recipes that storage covers for one serving. Changes nothing in the plan. */
 export function stockSuggestion(ctx: ChefContext): Suggestion {
   const cookable = [...ctx.recipes.values()].filter((r) => canCook(r, ctx.ingredients) && isAllowed(r, WEEKDAYS, ctx))
-  const text = cookable.length
-    ? `Avec ce qu'il y a dans votre réserve, vous pouvez cuisiner tout de suite : ${names(cookable.map((r) => r.id), ctx.recipes)}.`
-    : 'Votre réserve ne couvre encore aucune recette complète. Mettez-la à jour après vos prochaines courses et je vous dirai quoi cuisiner.'
-  return build('stock', ctx, [], text)
+  return cookable.length
+    ? build('stock', ctx, [], `Avec ce qu'il y a dans votre réserve, vous pouvez cuisiner tout de suite : ${names(cookable.map((r) => r.id), ctx.recipes)}.`)
+    : build('stock', ctx, [], 'Votre réserve ne couvre encore aucune recette complète.', 'Mettez-la à jour après vos prochaines courses et je vous dirai quoi cuisiner.')
 }
 
 export const ruleAdvisor: ChefAdvisor = {

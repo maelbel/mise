@@ -84,6 +84,23 @@ What differs from the boards, on purpose:
 Checked with screenshots at 1440 px and 390 px (headless Brave, test
 database, throwaway account). Typecheck and all 132 tests pass.
 
+## Done: Chef's tip on the phone's week screen (#6)
+
+Under the day's totals, a line shows "CHEF" and Chef's finding ("Vos dîners
+de semaine sont vos repas les moins riches en protéines."). It unfolds into
+the rest of the explanation, each swap, the protein and kcal totals, and
+"Appliquer N changements"; applying folds it back, shows the usual "Chef a
+appliqué… · Annuler" message, and the tip moves on to Chef's next finding.
+Each suggestion now carries that one-sentence `summary`; its full text still
+starts with it. The desktop panel and the tip share the same apply logic.
+
+On purpose, the button keeps the app's "Appliquer N changements" rather than
+the board's "Appliquer à ma semaine", so phone and desktop say the same.
+
+Checked with screenshots at 390 px and 1440 px (test database), including
+applying from the tip and from the desktop panel. Typecheck and all 137
+tests pass.
+
 ## To check yourself
 
 - [ ] Look at it on your phone. The screenshots can't show touch, scrolling
@@ -101,7 +118,6 @@ What the Mise canvas boards show that the app doesn't have yet:
   Starts by checking that Carrefour's official access exists and can be used.
 - **Filling the Carrefour cart from Courses** ([#4](https://github.com/maelbel/mise/issues/4)),
   after #3.
-- **Chef's tip on the phone's week screen** ([#6](https://github.com/maelbel/mise/issues/6)).
 - **Password rules as a live checklist** ([#7](https://github.com/maelbel/mise/issues/7)).
 - **Small wording and layout differences** ([#8](https://github.com/maelbel/mise/issues/8)).
 

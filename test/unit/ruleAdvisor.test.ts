@@ -73,6 +73,22 @@ describe('rule-based Chef', () => {
     expect(s.changes).toEqual([])
   })
 
+  it('sums up each finding in one sentence that opens the full text', async () => {
+    const ctx = context()
+    const all = await ruleAdvisor.suggestions(ctx)
+    for (const s of all) {
+      expect(s.text.startsWith(s.summary)).toBe(true)
+      expect(s.summary).toMatch(/^[^.]+[.]$/)
+    }
+    expect(proteinSuggestion(ctx).summary).toBe('Vos dîners de semaine sont vos repas les moins riches en protéines.')
+    expect(lighterSuggestion(ctx).summary).toBe('Votre week-end a les repas les plus lourds de la semaine.')
+  })
+
+  it('keeps the full text unchanged after the summary', () => {
+    const s = proteinSuggestion(context())
+    expect(s.text).toMatch(/^Vos dîners de semaine sont vos repas les moins riches en protéines\. Remplacer .+ par .+ vous rapproche nettement de /)
+  })
+
   it('returns the four suggestions in a stable order', async () => {
     const all = await ruleAdvisor.suggestions(context())
     expect(all.map((s) => s.id)).toEqual(['protein', 'lighter', 'variety', 'stock'])
