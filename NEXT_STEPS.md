@@ -1,6 +1,6 @@
 # Next steps
 
-Last updated: 2026-11-20. Repository: https://github.com/maelbel/mise (private).
+Last updated: 2026-12-04. Repository: https://github.com/maelbel/mise (private).
 
 ## Done: the app in the "Mael Belliard" design, in French
 
@@ -75,21 +75,34 @@ What changed on purpose:
       the row still fits next to long ingredient names. Since the move to
       Nuxt UI, also try the dropdowns and swiping the recipe sheet down.
 
+## From the design (not started, each needs its own approval)
+
+What the Mise canvas boards show that the app doesn't have yet:
+
+- **Carrefour account in Profil › Magasins** ([#3](https://github.com/maelbel/mise/issues/3)).
+  Starts by checking that Carrefour's official access exists and can be used.
+- **Filling the Carrefour cart from Courses** ([#4](https://github.com/maelbel/mise/issues/4)),
+  after #3.
+- **Profile tabs and a save bar for unsaved changes** ([#5](https://github.com/maelbel/mise/issues/5)).
+- **Chef's tip on the phone's week screen** ([#6](https://github.com/maelbel/mise/issues/6)).
+- **Password rules as a live checklist** ([#7](https://github.com/maelbel/mise/issues/7)).
+- **Small wording and layout differences** ([#8](https://github.com/maelbel/mise/issues/8)).
+
 ## Afterwards (not started, each needs its own approval)
 
-- **Dark theme.** The design system defines dark values for every colour token;
+- **Dark theme** ([#9](https://github.com/maelbel/mise/issues/9)). The design system defines dark values for every colour token;
   the app only uses the light ones. With Nuxt UI this is mostly a `.dark`
   block of `--ui-*` colours in `main.css` and turning `ui.colorMode` back on
   in `nuxt.config.ts`.
-- **Error colour.** The design system has none; the app uses a deep red
+- **Error colour** ([#10](https://github.com/maelbel/mise/issues/10)). The design system has none; the app uses a deep red
   (`--c-danger: #8a2b1d`) for errors only. Add it to the design system or pick
   another.
-- **Chef's thresholds.** Decide whether a weekday dinner like the burger should
+- **Chef's thresholds** ([#11](https://github.com/maelbel/mise/issues/11)). Decide whether a weekday dinner like the burger should
   be proposed for protein, or whether Chef should prefer lighter swaps.
 - **Hosting for the family** (you said you'd handle it): set `NUXT_APP_SECRET`,
   serve over HTTPS (or `NUXT_SESSION_COOKIE_SECURE=false` on a plain-HTTP home
   network), see the README's deployment section.
-- **Chef on the Claude API.** Chef runs on built-in rules; the `ChefAdvisor`
+- **Chef on the Claude API** ([#12](https://github.com/maelbel/mise/issues/12)). Chef runs on built-in rules; the `ChefAdvisor`
   interface is ready for a Claude-based advisor (`ANTHROPIC_API_KEY` is
   reserved in `.env.example`).
 - **Backup.** The dump taken before the accounts migration sits in a temporary
