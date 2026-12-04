@@ -6,6 +6,7 @@ import type { Profile, ProfileResponse } from '#shared/types/domain'
 import { ageOn, emptyProfile, todayIso } from '#shared/utils/targets'
 import ProfilePage from '~/pages/profile.vue'
 import ProfileHeader from '~/components/profile/ProfileHeader.vue'
+import ProfileAppearance from '~/components/profile/ProfileAppearance.vue'
 
 const response: ProfileResponse = {
   profile: { ...emptyProfile(), heightCm: 178, weightKg: 74 },
@@ -79,5 +80,22 @@ describe('profile header', () => {
   it('leaves the age out without a birth date', async () => {
     const wrapper = await mountSuspended(ProfileHeader, { props: { birthDate: null } })
     expect(wrapper.findAll('p').at(-1)!.text()).toBe('admin@example.test · administrateur de la famille')
+  })
+})
+
+describe('appearance', () => {
+  it('shows the current choice and switches when another is picked', async () => {
+    const colorMode = useColorMode()
+    colorMode.preference = 'system'
+    const wrapper = await mountSuspended(ProfileAppearance)
+    const choice = (label: string) => wrapper.findAll('[role="radio"]').find((b) => b.text() === label)!
+    expect(choice('Système').attributes('aria-checked')).toBe('true')
+
+    await choice('Sombre').trigger('click')
+    expect(colorMode.preference).toBe('dark')
+    expect(choice('Sombre').attributes('aria-checked')).toBe('true')
+
+    await choice('Système').trigger('click')
+    expect(colorMode.preference).toBe('system')
   })
 })

@@ -1,6 +1,6 @@
 <template>
   <div class="flex min-h-screen flex-wrap">
-    <section class="hidden flex-[1_1_480px] flex-col justify-between gap-16 bg-inverted px-gutter py-16 text-limestone-200 md:flex" aria-label="Mise">
+    <section class="hidden flex-[1_1_480px] flex-col justify-between gap-16 bg-panel px-gutter py-16 text-limestone-200 md:flex" aria-label="Mise">
       <AppWordmark as="p" />
       <div class="flex max-w-[520px] flex-col gap-6">
         <AppEyebrow light>Tout préparer avant de cuisiner</AppEyebrow>
