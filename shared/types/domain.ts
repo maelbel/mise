@@ -72,6 +72,8 @@ export interface Suggestion {
   id: SuggestionId
   label: string
   question: string
+  /** Chef's finding in one sentence; `text` starts with it and explains the changes. */
+  summary: string
   text: string
   changes: SlotChange[]
   deltaProtein: number

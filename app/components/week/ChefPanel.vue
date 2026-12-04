@@ -2,12 +2,10 @@
 import type { SuggestionId } from '#shared/types/domain'
 
 const chefStore = useChefStore()
-const planStore = usePlanStore()
+const { busy, error, apply: applySuggestion } = useApplySuggestion()
 
 const PLAN_SUGGESTIONS: SuggestionId[] = ['protein', 'lighter', 'variety']
 const selected = ref<SuggestionId | null>(null)
-const busy = ref(false)
-const error = ref('')
 
 const chips = computed(() => PLAN_SUGGESTIONS.map((id) => chefStore.byId(id)).filter((s) => s !== undefined))
 const suggestion = computed(() => (selected.value ? chefStore.byId(selected.value) ?? null : null))
@@ -18,17 +16,7 @@ function toggle(id: SuggestionId): void {
 
 async function apply(): Promise<void> {
   const s = suggestion.value
-  if (!s) return
-  busy.value = true
-  error.value = ''
-  try {
-    await planStore.applyChanges(s.changes, `Chef a appliqué ${plural(s.changes.length, 'changement')}`)
-    selected.value = null
-  } catch {
-    error.value = 'Impossible d’appliquer les changements. Réessayez.'
-  } finally {
-    busy.value = false
-  }
+  if (s && await applySuggestion(s)) selected.value = null
 }
 </script>
 

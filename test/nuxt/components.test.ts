@@ -39,7 +39,7 @@ describe('SuggestionView', () => {
     const wrapper = await mountSuspended(SuggestionView, {
       props: {
         suggestion: {
-          id: 'lighter', label: 'Lighter weekend', question: 'Make my weekend lighter', text: 'Lighter weekend.',
+          id: 'lighter', label: 'Lighter weekend', question: 'Make my weekend lighter', summary: 'Lighter weekend.', text: 'Lighter weekend.',
           changes: [{ day: 5, slot: 'lunch', fromRecipeId: recipeId('burger'), toRecipeId: recipeId('lentil') }],
           deltaProtein: -22, deltaKcal: -440,
         },
