@@ -226,14 +226,27 @@ npm run db:migrate
 
 ## Deployment
 
-Each version tag (`v1.2.3`) publishes a production image to GitHub Container Registry, tagged
+Each version tag (`v1.2.3`) publishes two images to GitHub Container Registry, tagged
 `1.2.3`, `1.2`, `1` and `latest`:
 
+- `ghcr.io/maelbel/mise`: the app;
+- `ghcr.io/maelbel/mise-migrate`: creates the database if needed and applies the migrations,
+  then exits. It also creates accounts (`node tools/createUser.mjs [--admin]`).
+
+[`deploy/`](deploy) runs both behind Traefik (HTTPS with Let's Encrypt), with PostgreSQL:
+
 ```bash
-docker pull ghcr.io/maelbel/mise:1.2.3
+cd deploy
+cp .env.example .env    # then fill it in
+docker compose up -d    # sets up the database, then starts Mise
+docker compose run --rm db-setup node tools/createUser.mjs --admin
 ```
 
-Or build it yourself:
+To upgrade, change `MISE_VERSION` in `.env`, then `docker compose pull && docker compose up -d`:
+the new migrations are applied before the app restarts. If Traefik already runs on the
+server, remove the `traefik` service and put `app` on Traefik's network.
+
+Or build the app image yourself:
 
 ```bash
 npm run docker:build:prod   # builds mise:latest
@@ -242,7 +255,7 @@ docker run --env-file .env -e POSTGRES_HOST=host.docker.internal \
 ```
 
 The production image contains only the built server and runs as the `node` user. Apply the
-migrations (`db-setup`) before starting it on a new database. Before opening it beyond your
+migrations (`mise-migrate`, or `npm run db:setup`) before starting it. Before opening it beyond your
 own machine:
 
 - set `NUXT_APP_SECRET` (at least 32 characters, e.g. `openssl rand -base64 32`): the server

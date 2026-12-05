@@ -20,6 +20,21 @@ FROM deps AS build
 COPY . .
 RUN npm run build
 
+# The database scripts, bundled into standalone files.
+FROM deps AS tools-build
+COPY . .
+RUN npm run build:tools
+
+# Migrate: creates the database if needed and applies the migrations, then exits.
+# Accounts: `node tools/createUser.mjs [--admin]`.
+FROM node:24-slim AS migrate
+ENV NODE_ENV=production
+WORKDIR /app
+COPY --from=tools-build --chown=node:node /app/dist/tools ./tools
+COPY --from=tools-build --chown=node:node /app/server/db/migrations ./server/db/migrations
+USER node
+CMD ["sh", "-c", "node tools/createDb.mjs && node tools/migrate.mjs"]
+
 # Production: only the built server, run by the unprivileged `node` user.
 FROM node:24-slim AS production
 ENV NODE_ENV=production \
