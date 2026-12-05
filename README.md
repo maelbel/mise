@@ -243,8 +243,30 @@ docker compose run --rm db-setup node tools/createUser.mjs --admin
 ```
 
 To upgrade, change `MISE_VERSION` in `.env`, then `docker compose pull && docker compose up -d`:
-the new migrations are applied before the app restarts. If Traefik already runs on the
-server, remove the `traefik` service and put `app` on Traefik's network.
+the new migrations are applied before the app restarts.
+
+If Traefik already runs on the server, remove the `traefik` service and add `app` to
+Traefik's network **as well as** the stack's own `default` network. Listing only Traefik's
+network takes `app` off `default`, and logging in then fails with
+`getaddrinfo ENOTFOUND postgres`:
+
+```yaml
+  app:
+    # …
+    networks:
+      - default   # reaches postgres
+      - traefik   # your Traefik's network
+    labels:
+      # …
+      - traefik.docker.network=traefik
+
+networks:
+  traefik:
+    external: true
+```
+
+Use your Traefik's real network name, and its entrypoint and certificate resolver names in
+place of `websecure` and `le`.
 
 Or build the app image yourself:
 
