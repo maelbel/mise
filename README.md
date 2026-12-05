@@ -226,8 +226,8 @@ npm run db:migrate
 
 ## Deployment
 
-Each version tag (`v1.2.3`) publishes two images to GitHub Container Registry, tagged
-`1.2.3`, `1.2`, `1` and `latest`:
+Each version tag (`v1.2.3`) publishes two images to GitHub Container Registry, for amd64 and
+arm64 (e.g. a Raspberry Pi), tagged `1.2.3`, `1.2`, `1` and `latest`:
 
 - `ghcr.io/maelbel/mise`: the app;
 - `ghcr.io/maelbel/mise-migrate`: creates the database if needed and applies the migrations,
