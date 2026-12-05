@@ -1,5 +1,6 @@
-# Builds the production image and publishes it to GitHub Container Registry
-# when a version tag (v1.2.3) is pushed.
+# Builds the production image (mise) and the database setup image
+# (mise-migrate), and publishes both to GitHub Container Registry when a
+# version tag (v1.2.3) is pushed.
 name: Docker image
 
 on:
@@ -18,6 +19,14 @@ env:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    # The app, and the image that sets up its database: always the same version.
+    strategy:
+      matrix:
+        include:
+          - target: production
+            image: ''
+          - target: migrate
+            image: '-migrate'
     permissions:
       contents: read
       packages: write
@@ -36,7 +45,7 @@ jobs:
       - id: meta
         uses: docker/metadata-action@v5
         with:
-          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}${{ matrix.image }}
           tags: |
             type=semver,pattern={{version}}
             type=semver,pattern={{major}}.{{minor}}
@@ -48,10 +57,10 @@ jobs:
       - uses: docker/build-push-action@v6
         with:
           context: .
-          target: production
+          target: ${{ matrix.target }}
           platforms: linux/amd64
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          cache-from: type=gha,scope=${{ matrix.target }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.target }}

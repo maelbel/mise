@@ -5,6 +5,7 @@
   "license": "MIT",
   "scripts": {
     "build": "nuxt build",
+    "build:tools": "node scripts/buildTools.mjs",
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
@@ -44,6 +45,7 @@
     "@nuxt/test-utils": "^4.4.0",
     "@vue/test-utils": "^2.6.0",
     "drizzle-kit": "^0.31.11",
+    "esbuild": "^0.28.2",
     "happy-dom": "^21.0.4",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",
