@@ -226,6 +226,15 @@ npm run db:migrate
 
 ## Deployment
 
+Each version tag (`v1.2.3`) publishes a production image to GitHub Container Registry, tagged
+`1.2.3`, `1.2`, `1` and `latest`:
+
+```bash
+docker pull ghcr.io/maelbel/mise:1.2.3
+```
+
+Or build it yourself:
+
 ```bash
 npm run docker:build:prod   # builds mise:latest
 docker run --env-file .env -e POSTGRES_HOST=host.docker.internal \
