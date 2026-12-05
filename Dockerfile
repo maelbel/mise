@@ -1,6 +1,9 @@
 # syntax=docker/dockerfile:1
 
-FROM node:24-slim AS base
+# Install and build run on the build machine's own platform, even for an arm64
+# image: the output is plain JavaScript, so it is built once, without emulation,
+# and only the final stages below are per platform.
+FROM --platform=$BUILDPLATFORM node:24-slim AS base
 WORKDIR /app
 
 # Dependencies, installed once and shared by the stages below.
