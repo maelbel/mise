@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter">
+  <!-- The Mise logo: a prep bowl under a brass rule (mise en place). Ink and brass,
+       limestone and light brass on a dark background. Also the favicon. -->
+  <style>
+    .ink { stroke: #0e0f11 }
+    .brass { stroke: #b08d57 }
+    @media (prefers-color-scheme: dark) {
+      .ink { stroke: #f7f5f0 }
+      .brass { stroke: #c9a66b }
+    }
+  </style>
+  <path class="brass" d="M9 6h6"/>
+  <path class="ink" d="M4 10.5h16a8 8 0 0 1-16 0z"/>
+</svg>

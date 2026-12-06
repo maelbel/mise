@@ -5,6 +5,8 @@ import { fr } from '@nuxt/ui/locale'
 <template>
   <UApp :locale="fr">
     <NuxtRouteAnnouncer />
+    <!-- The web app manifest link, for installing Mise (see pwa.config.ts). -->
+    <NuxtPwaManifest />
     <NuxtLayout>
       <NuxtPage />
     </NuxtLayout>
