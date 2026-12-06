@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
+import AppLogo from '~/components/common/AppLogo.vue'
 import DayMealList from '~/components/week/DayMealList.vue'
 import SuggestionView from '~/components/week/SuggestionView.vue'
 import RecipeCard from '~/components/recipes/RecipeCard.vue'
@@ -9,6 +10,16 @@ import StockStepper from '~/components/storage/StockStepper.vue'
 import { matchesRecipe } from '~/composables/useRecipeFilters'
 import type { PlannedDay } from '~/composables/useWeekSummary'
 import { starterData } from '../fixtures'
+
+describe('AppLogo', () => {
+  it('draws the bowl and the brass rule, hidden from screen readers', async () => {
+    const wrapper = await mountSuspended(AppLogo, { attrs: { class: 'size-12' } })
+    const svg = wrapper.find('svg')
+    expect(svg.attributes('aria-hidden')).toBe('true')
+    expect(svg.classes()).toContain('size-12')
+    expect(wrapper.findAll('path').map(p => p.classes()[0])).toEqual(['stroke-brass-400', 'stroke-current'])
+  })
+})
 
 describe('DayMealList', () => {
   it('shows each meal and emits the slot to edit', async () => {
