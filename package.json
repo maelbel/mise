@@ -23,7 +23,8 @@
     "docker:down": "docker compose down",
     "docker:logs": "docker compose logs -f app",
     "docker:build:prod": "docker build --target production -t mise:latest .",
-    "docker:user:create": "docker compose run --rm db-setup npx tsx scripts/createUser.ts"
+    "docker:user:create": "docker compose run --rm db-setup npx tsx scripts/createUser.ts",
+    "icons:generate": "pwa-assets-generator"
   },
   "dependencies": {
     "@adonisjs/hash": "^9.1.1",
@@ -31,6 +32,7 @@
     "@nuxt/fonts": "^1.2.0",
     "@nuxt/ui": "4.13.0",
     "@pinia/nuxt": "^1.0.3",
+    "@vite-pwa/nuxt": "2.0.3",
     "drizzle-orm": "^0.45.4",
     "nuxt": "^4.6.4",
     "nuxt-auth-utils": "^0.6.2",
@@ -43,6 +45,7 @@
   },
   "devDependencies": {
     "@nuxt/test-utils": "^4.4.0",
+    "@vite-pwa/assets-generator": "2.0.0",
     "@vue/test-utils": "^2.6.0",
     "drizzle-kit": "^0.31.11",
     "esbuild": "^0.28.2",

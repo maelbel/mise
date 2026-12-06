@@ -1,7 +1,9 @@
+import { pwaOptions } from './pwa.options'
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   // Nuxt UI also registers @nuxt/fonts, @nuxt/icon and @nuxtjs/color-mode.
-  modules: ['@nuxt/ui', '@pinia/nuxt', '@nuxt/test-utils/module', 'nuxt-auth-utils'],
+  modules: ['@nuxt/ui', '@pinia/nuxt', '@nuxt/test-utils/module', 'nuxt-auth-utils', '@vite-pwa/nuxt'],
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
   css: ['~/assets/css/main.css'],
@@ -35,9 +37,25 @@ export default defineNuxtConfig({
     head: {
       title: 'Mise',
       htmlAttrs: { lang: 'fr' },
-      meta: [{ name: 'viewport', content: 'width=device-width, initial-scale=1' }],
+      meta: [
+        { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+        // The browser and phone bars take the page's colour: limestone, or ink in dark mode.
+        { name: 'theme-color', content: '#f7f5f0', media: '(prefers-color-scheme: light)' },
+        { name: 'theme-color', content: '#0e0f11', media: '(prefers-color-scheme: dark)' },
+      ],
+      // Icons made from public/icon.svg (`npm run icons:generate`); the logo is the SVG favicon.
+      link: [
+        { rel: 'icon', href: '/favicon.ico', sizes: '48x48' },
+        { rel: 'icon', href: '/logo.svg', type: 'image/svg+xml' },
+        { rel: 'apple-touch-icon', href: '/apple-touch-icon-180x180.png' },
+      ],
     },
   },
+  // Installable on a phone or a computer (PWA). The service worker keeps only the
+  // app's own files (code, styles, fonts, icons) so it opens fast; pages and /api
+  // always come from the server, so data and sessions are never served from a cache.
+  // Vitest can't load the plugin that registers the service worker, and tests don't need it.
+  pwa: process.env.VITEST ? { ...pwaOptions, client: { ...pwaOptions.client, registerPlugin: false } } : pwaOptions,
   runtimeConfig: {
     session: {
       // Logged in for 30 days on a device, unless the password changes or the account is disabled.

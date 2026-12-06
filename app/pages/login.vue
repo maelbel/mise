@@ -43,6 +43,8 @@ async function submit(): Promise<void> {
 
 <template>
   <form class="flex flex-col gap-6" novalidate @submit.prevent="submit">
+    <AppLogo class="size-12" />
+
     <div class="flex flex-col gap-2">
       <AppEyebrow>Bon retour</AppEyebrow>
       <h1 class="text-[clamp(32px,5vw,48px)] font-medium leading-[1.1] tracking-[-0.01em] text-balance">Connexion</h1>

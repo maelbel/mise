@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter">
+  <!-- The app icon: the logo on limestone, at 62 % of the square. Source of the PNG
+       icons and favicon.ico (`npm run icons:generate`). The bowl stays inside the
+       centre 80 % circle, so it also works as a maskable icon. -->
+  <rect width="24" height="24" fill="#f7f5f0" stroke="none"/>
+  <g transform="translate(12 12) scale(0.62) translate(-12 -12.25)">
+    <path stroke="#b08d57" d="M9 6h6"/>
+    <path stroke="#0e0f11" d="M4 10.5h16a8 8 0 0 1-16 0z"/>
+  </g>
+</svg>

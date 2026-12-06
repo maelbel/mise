@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="public/logo.svg" alt="" width="96">
+
 # — MISE
 
 **Plan the week before you cook.**
@@ -70,6 +72,9 @@ daily nutrition targets that a built-in assistant helps you reach.
 **A household, not a single user**
 - Accounts created by the family admin; no public sign-up.
 - Everyone's recipes, plans, pantry and profile stay their own.
+
+**Installable**
+- Add it to a phone's home screen or install it on a computer: it opens in its own window, like an app.
 
 ## Screenshots
 
@@ -287,6 +292,14 @@ own machine:
 - behind a reverse proxy, every request comes from the proxy's address, so the per-email login
   limit is the one that really applies.
 
+### Install as an app
+
+Over HTTPS (or on `localhost`), Mise can be installed: on Android, Chrome's menu › *Install app*;
+on an iPhone, Safari's share menu › *Add to Home Screen*; on a computer, the install icon in the
+address bar. Its service worker keeps only the app's own files (code, styles, fonts, icons) so it
+opens fast; pages and `/api` always come from the server, so it needs the server to work. A new
+deploy is picked up on the next launch. There is no service worker in development.
+
 ## Design
 
 The interface follows the **Mael Belliard** design system: stone and limestone surfaces, ink
@@ -302,6 +315,11 @@ hand-written CSS in the screens. The design system lives in two places:
 - `app/app.config.ts`: how Nuxt UI components look by default (44 px buttons and fields,
   15 px text, messages as rules rather than boxes) and its icons, taken from the line icons
   in `app/assets/icons` (`i-mise-<name>`).
+
+The logo is a prep bowl under a brass rule (*mise en place*), drawn like the line icons:
+`public/logo.svg` (also the favicon) and `public/icon.svg`, the app icon on limestone. After
+changing `icon.svg`, run `npm run icons:generate` to remake the PNG icons and `favicon.ico`; the
+manifest and the service worker are set in `pwa.options.ts`.
 
 Patterns used on several screens are small components in `app/components/common`
 (`AppStatRow`, `AppToggle`, `AppEyebrow`, `AppLink`…). `md:` is the desktop layout, from 900 px.
